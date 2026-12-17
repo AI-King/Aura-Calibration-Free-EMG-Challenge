@@ -1,0 +1,15 @@
+services:
+  aura-emg-studio:
+    build: .
+    container_name: aura-emg-studio
+    ports:
+      - "7860:7860"
+    environment:
+      - PORT=7860
+      - OMP_NUM_THREADS=2
+      - AURA_ARTIFACTS_DIR=/app/artifacts
+    deploy:
+      resources:
+        limits:
+          memory: 1536M
+    restart: unless-stopped

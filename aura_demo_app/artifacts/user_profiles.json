@@ -1,0 +1,32 @@
+{
+  "test_1": {
+    "n_actions": 60,
+    "pop_mad_med": 5.65,
+    "pop_mad_p90": 8.05,
+    "kurt_med": 0.48
+  },
+  "test_2": {
+    "n_actions": 58,
+    "pop_mad_med": 14.22,
+    "pop_mad_p90": 22.06,
+    "kurt_med": 2.51
+  },
+  "test_3": {
+    "n_actions": 110,
+    "pop_mad_med": 8.7,
+    "pop_mad_p90": 11.99,
+    "kurt_med": 3.58
+  },
+  "test_4": {
+    "n_actions": 60,
+    "pop_mad_med": 6.13,
+    "pop_mad_p90": 9.11,
+    "kurt_med": 0.68
+  },
+  "test_5": {
+    "n_actions": 60,
+    "pop_mad_med": 9.31,
+    "pop_mad_p90": 12.78,
+    "kurt_med": 5.31
+  }
+}

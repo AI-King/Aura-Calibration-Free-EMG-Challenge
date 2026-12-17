@@ -1,0 +1,367 @@
+{
+  "lgb_oof_f1": 0.6041793501618884,
+  "f4_s13_s16_wrong_rest": [
+    [
+      "riem_high_1_1",
+      0.2382
+    ],
+    [
+      "riem_mid_1_4",
+      0.1803
+    ],
+    [
+      "pred_pinch",
+      0.1444
+    ],
+    [
+      "riem_mid_1_1",
+      0.1323
+    ],
+    [
+      "ratio_ch5_ch8",
+      0.129
+    ],
+    [
+      "riem_high_1_4",
+      0.1236
+    ],
+    [
+      "riem_full_1_4",
+      0.1006
+    ],
+    [
+      "riem_full_1_1",
+      0.0873
+    ],
+    [
+      "emg_corr_eig_2",
+      0.0866
+    ],
+    [
+      "riem_mid_3_7",
+      0.0789
+    ],
+    [
+      "emg_sorted_share_6",
+      0.0772
+    ],
+    [
+      "riem_high_5_7",
+      0.0723
+    ]
+  ],
+  "test2_pred_rest": [
+    [
+      "pred_pinky_curl",
+      0.4022
+    ],
+    [
+      "gyro_mag_max",
+      0.287
+    ],
+    [
+      "acc_mag_max",
+      0.218
+    ],
+    [
+      "gyro_mag_crest",
+      0.1476
+    ],
+    [
+      "imu_gx_norm_max",
+      0.1243
+    ],
+    [
+      "ch1_hjorth_mob",
+      0.1116
+    ],
+    [
+      "pred_middle_curl",
+      0.0998
+    ],
+    [
+      "riem_high_7_7",
+      0.0677
+    ],
+    [
+      "riem_mid_1_1",
+      0.0591
+    ],
+    [
+      "riem_mid_7_7",
+      0.0565
+    ],
+    [
+      "riem_low_2_4",
+      0.0562
+    ],
+    [
+      "riem_mid_5_6",
+      0.0539
+    ]
+  ],
+  "s5_wrong_point": [
+    [
+      "riem_full_1_8",
+      0.5789
+    ],
+    [
+      "pred_middle_curl",
+      0.2751
+    ],
+    [
+      "riem_mid_7_8",
+      0.2269
+    ],
+    [
+      "riem_mid_1_8",
+      0.207
+    ],
+    [
+      "riem_high_1_8",
+      0.157
+    ],
+    [
+      "riem_high_5_5",
+      0.1531
+    ],
+    [
+      "riem_full_6_6",
+      0.1524
+    ],
+    [
+      "riem_low_7_8",
+      0.1327
+    ],
+    [
+      "ratio_ch6_ch8",
+      0.1087
+    ],
+    [
+      "pred_pinky_curl",
+      0.1076
+    ],
+    [
+      "riem_high_2_4",
+      0.1066
+    ],
+    [
+      "pred_openness",
+      0.1032
+    ]
+  ],
+  "s22_wrong_thumbup": [
+    [
+      "pred_middle_curl",
+      0.313
+    ],
+    [
+      "ch7_wl_over_rms",
+      0.2612
+    ],
+    [
+      "norm_ch6_mav_l1",
+      0.2033
+    ],
+    [
+      "pred_pinch",
+      0.1918
+    ],
+    [
+      "riem_mid_3_3",
+      0.167
+    ],
+    [
+      "pred_pinky_curl",
+      0.1533
+    ],
+    [
+      "riem_low_3_3",
+      0.1427
+    ],
+    [
+      "riem_full_1_1",
+      0.1416
+    ],
+    [
+      "riem_mid_1_1",
+      0.1154
+    ],
+    [
+      "riem_low_2_3",
+      0.109
+    ],
+    [
+      "ratio_ch6_ch8",
+      0.1085
+    ],
+    [
+      "pred_openness",
+      0.1077
+    ]
+  ],
+  "group_audit": {
+    "Riem Mid (36)": {
+      "crash_harm": 0.450300008058548,
+      "all_wrong_harm": 0.3197000026702881,
+      "right_help": 0.5138999819755554
+    },
+    "Riem Full (36)": {
+      "crash_harm": 0.4431000053882599,
+      "all_wrong_harm": 0.2856000065803528,
+      "right_help": 0.4487000107765198
+    },
+    "Riem High (36)": {
+      "crash_harm": 0.39399999380111694,
+      "all_wrong_harm": 0.30309998989105225,
+      "right_help": 0.41100001335144043
+    },
+    "Stage-1 Optical (8)": {
+      "crash_harm": 0.38260000944137573,
+      "all_wrong_harm": 0.28870001435279846,
+      "right_help": 1.0406999588012695
+    },
+    "Pairwise Log-Ratios (28)": {
+      "crash_harm": 0.2345999926328659,
+      "all_wrong_harm": 0.1949000060558319,
+      "right_help": 0.3901999890804291
+    },
+    "Core EMG Shares/Spectral": {
+      "crash_harm": 0.2012999951839447,
+      "all_wrong_harm": 0.210999995470047,
+      "right_help": 0.3197000026702881
+    },
+    "Riem Low (36)": {
+      "crash_harm": 0.17990000545978546,
+      "all_wrong_harm": 0.12620000541210175,
+      "right_help": 0.3472999930381775
+    },
+    "Sorted Shares (8)": {
+      "crash_harm": 0.06560000032186508,
+      "all_wrong_harm": 0.03959999978542328,
+      "right_help": 0.02979999966919422
+    },
+    "Corr Eigenvalues (8)": {
+      "crash_harm": 0.05400000140070915,
+      "all_wrong_harm": 0.03840000182390213,
+      "right_help": 0.03530000150203705
+    },
+    "IMU Kinematics (27)": {
+      "crash_harm": 0.04490000009536743,
+      "all_wrong_harm": 0.1454000025987625,
+      "right_help": 0.6014000177383423
+    },
+    "Normalized P2P (16)": {
+      "crash_harm": 0.021700000390410423,
+      "all_wrong_harm": 0.014999999664723873,
+      "right_help": 0.034299999475479126
+    }
+  },
+  "worst_net_features": [
+    {
+      "feat": "riem_mid_3_7",
+      "group": "Riem Mid (36)",
+      "crash_harm": 0.05270000174641609,
+      "right_help": 0.010300000198185444,
+      "net_help_minus_crash": -0.042399998754262924
+    },
+    {
+      "feat": "riem_mid_1_4",
+      "group": "Riem Mid (36)",
+      "crash_harm": 0.050200000405311584,
+      "right_help": 0.010900000110268593,
+      "net_help_minus_crash": -0.03929999843239784
+    },
+    {
+      "feat": "riem_high_1_4",
+      "group": "Riem High (36)",
+      "crash_harm": 0.047200001776218414,
+      "right_help": 0.012799999676644802,
+      "net_help_minus_crash": -0.03440000116825104
+    },
+    {
+      "feat": "riem_full_7_8",
+      "group": "Riem Full (36)",
+      "crash_harm": 0.03759999945759773,
+      "right_help": 0.013799999840557575,
+      "net_help_minus_crash": -0.023800000548362732
+    },
+    {
+      "feat": "ratio_ch5_ch8",
+      "group": "Pairwise Log-Ratios (28)",
+      "crash_harm": 0.05000000074505806,
+      "right_help": 0.027000000700354576,
+      "net_help_minus_crash": -0.02290000021457672
+    },
+    {
+      "feat": "riem_full_3_7",
+      "group": "Riem Full (36)",
+      "crash_harm": 0.03519999980926514,
+      "right_help": 0.012600000016391277,
+      "net_help_minus_crash": -0.022600000724196434
+    },
+    {
+      "feat": "riem_mid_3_3",
+      "group": "Riem Mid (36)",
+      "crash_harm": 0.029999999329447746,
+      "right_help": 0.008500000461935997,
+      "net_help_minus_crash": -0.0215000007301569
+    },
+    {
+      "feat": "riem_full_1_8",
+      "group": "Riem Full (36)",
+      "crash_harm": 0.06780000030994415,
+      "right_help": 0.0471000000834465,
+      "net_help_minus_crash": -0.02070000022649765
+    },
+    {
+      "feat": "riem_full_3_4",
+      "group": "Riem Full (36)",
+      "crash_harm": 0.02669999934732914,
+      "right_help": 0.006599999964237213,
+      "net_help_minus_crash": -0.02019999921321869
+    },
+    {
+      "feat": "ch7_wl_over_rms",
+      "group": "Core EMG Shares/Spectral",
+      "crash_harm": 0.026900000870227814,
+      "right_help": 0.008299999870359898,
+      "net_help_minus_crash": -0.01860000006854534
+    },
+    {
+      "feat": "riem_high_3_7",
+      "group": "Riem High (36)",
+      "crash_harm": 0.02500000037252903,
+      "right_help": 0.006500000134110451,
+      "net_help_minus_crash": -0.01850000023841858
+    },
+    {
+      "feat": "emg_sorted_share_6",
+      "group": "Sorted Shares (8)",
+      "crash_harm": 0.021299999207258224,
+      "right_help": 0.0035000001080334187,
+      "net_help_minus_crash": -0.017799999564886093
+    },
+    {
+      "feat": "riem_full_1_4",
+      "group": "Riem Full (36)",
+      "crash_harm": 0.029100000858306885,
+      "right_help": 0.012000000104308128,
+      "net_help_minus_crash": -0.017100000753998756
+    },
+    {
+      "feat": "riem_low_3_7",
+      "group": "Riem Low (36)",
+      "crash_harm": 0.027799999341368675,
+      "right_help": 0.011500000022351742,
+      "net_help_minus_crash": -0.016200000420212746
+    },
+    {
+      "feat": "riem_high_3_4",
+      "group": "Riem High (36)",
+      "crash_harm": 0.015799999237060547,
+      "right_help": 0.0008999999845400453,
+      "net_help_minus_crash": -0.01489999983459711
+    }
+  ]
+}

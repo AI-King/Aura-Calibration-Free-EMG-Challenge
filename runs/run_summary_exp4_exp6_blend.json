@@ -1,0 +1,28 @@
+{
+  "run_name": "exp4_exp6_meta_blend_50_50",
+  "mlflow_run_id": "local_meta_blend",
+  "params": {
+    "exp": "exp4_exp6_blend",
+    "weights": "0.50_exp4+0.50_exp6",
+    "num_features": "261+351",
+    "strict_single_window": true
+  },
+  "metrics": {
+    "lgb_oof_macro_f1": 0.6051463072023379,
+    "xgb_oof_macro_f1": 0.5976338986072401,
+    "blend_oof_macro_f1": 0.6226719693175302,
+    "fold_f1_mean": 0.6173233826925614,
+    "fold_f1_std": 0.10446716064584881,
+    "fold_f1_min": 0.45435869583048305
+  },
+  "fold_f1s": [
+    0.7949516726931938,
+    0.6147726377661417,
+    0.5109388746945857,
+    0.45435869583048305,
+    0.6967808731577638,
+    0.641116778448448,
+    0.6083441462573144
+  ],
+  "lb_score": 0.69314
+}

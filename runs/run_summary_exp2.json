@@ -1,0 +1,60 @@
+{
+  "run_name": "exp2_strict_single_window_notch_car_dl",
+  "mlflow_run_id": "16f5acd7d66f49eebdc12505775e838e",
+  "params": {
+    "exp": "exp2",
+    "n_splits": 7,
+    "num_features": 191,
+    "hp_filter_hz": 20,
+    "notch_hz": "43-57",
+    "car": true,
+    "strict_single_window": true,
+    "stage1": "lgbm_regressor_bounded",
+    "stage2": "lgb+cat+xgb+seresnet_bigru"
+  },
+  "metrics": {
+    "lgb_oof_macro_f1": 0.553756149534878,
+    "cat_oof_macro_f1": 0.5446410921713648,
+    "xgb_oof_macro_f1": 0.5386930631018326,
+    "nn_oof_macro_f1": 0.4305472091413676,
+    "blend_oof_macro_f1": 0.5639723117641057,
+    "fold_f1_mean": 0.5584676459594002,
+    "fold_f1_std": 0.12152738835502988,
+    "fold_f1_min": 0.353820977553023
+  },
+  "fold_f1s": [
+    0.756545555893382,
+    0.6232108037913294,
+    0.4633338204703008,
+    0.353820977553023,
+    0.6387316561844864,
+    0.565495917640577,
+    0.5081347901827032
+  ],
+  "kept_opt_cols": [
+    "thumb_curl",
+    "index_curl",
+    "middle_curl",
+    "ring_curl",
+    "pinky_curl",
+    "pinch",
+    "openness",
+    "thumb_up"
+  ],
+  "test_class_counts": {
+    "rest": 167,
+    "pinch": 46,
+    "point": 43,
+    "open": 36,
+    "fist": 30,
+    "thumb-up": 26
+  },
+  "per_file_rest_pct": {
+    "test_1": 35.0,
+    "test_2": 65.5,
+    "test_3": 52.7,
+    "test_4": 41.7,
+    "test_5": 41.7
+  },
+  "lb_score": null
+}

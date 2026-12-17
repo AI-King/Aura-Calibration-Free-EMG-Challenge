@@ -1,0 +1,40 @@
+{
+  "run_name": "exp1_baseline_detrend_ratios_stage1_reg",
+  "mlflow_run_id": "145f777a33584186a456ad66acbea003",
+  "params": {
+    "exp": "exp1",
+    "n_splits": 7,
+    "num_features": 114,
+    "hp_filter_hz": 20,
+    "train_stride_s": 0.35,
+    "n_rest_val": 12,
+    "stage1": "ridge_alpha50_oof",
+    "stage2": "lgb+xgb_400trees_balanced"
+  },
+  "metrics": {
+    "lgb_oof_macro_f1": 0.4647263680159908,
+    "xgb_oof_macro_f1": 0.4470905651532752,
+    "blend_oof_macro_f1": 0.45595155814095883,
+    "fold_f1_mean": 0.44855824071263256,
+    "fold_f1_std": 0.139286181416586,
+    "fold_f1_min": 0.17984538178822582
+  },
+  "fold_f1s": [
+    0.6228670321392694,
+    0.4882846196232921,
+    0.3149844888830203,
+    0.17984538178822582,
+    0.5471864106307054,
+    0.48834426916584045,
+    0.49839548275807455
+  ],
+  "test_class_counts": {
+    "rest": 175,
+    "point": 63,
+    "thumb-up": 44,
+    "open": 31,
+    "fist": 20,
+    "pinch": 15
+  },
+  "lb_score": null
+}

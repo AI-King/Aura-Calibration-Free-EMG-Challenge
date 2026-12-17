@@ -1,0 +1,52 @@
+{
+  "run_name": "exp8_dl_2d_stft_sed_lupi_only",
+  "mlflow_run_id": "9298714b792942aaafe430e309e75a3c",
+  "params": {
+    "exp": "exp8_dl",
+    "n_splits": 7,
+    "arch": "Aura2DSpectroSEDNet",
+    "spec_shape": "8x32x48",
+    "imu_shape": "6x140",
+    "car": true,
+    "mixup": true,
+    "specaugment": true,
+    "channel_drop": true,
+    "lupi_aux": true,
+    "dl_seeds": 3,
+    "epochs": 32
+  },
+  "metrics": {
+    "dl_oof_macro_f1": 0.5643702842322855,
+    "good22_f1": 0.6440716826112173,
+    "worst6_f1": 0.2656906822800365,
+    "fold_f1_mean": 0.562944695298201,
+    "fold_f1_std": 0.12074265587439392,
+    "fold_f1_min": 0.38885257437325543
+  },
+  "fold_f1s": [
+    0.7015467993013851,
+    0.5980816190830506,
+    0.45144591043600046,
+    0.38885257437325543,
+    0.7497779039715357,
+    0.5014896547956603,
+    0.5494184051265191
+  ],
+  "test_class_counts": {
+    "rest": 174,
+    "open": 44,
+    "point": 42,
+    "pinch": 37,
+    "thumb-up": 31,
+    "fist": 20
+  },
+  "per_file_rest_pct": {
+    "test_1": 50.0,
+    "test_2": 55.2,
+    "test_3": 45.5,
+    "test_4": 53.3,
+    "test_5": 50.0
+  },
+  "lb_score": 0.56743,
+  "submission_ref": 59252075
+}

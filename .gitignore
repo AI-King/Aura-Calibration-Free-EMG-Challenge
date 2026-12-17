@@ -1,0 +1,27 @@
+# Python caches & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Frontend dependencies (compiled static bundle lives in aura_demo_app/static/)
+aura_demo_app/frontend/node_modules/
+
+# Large Champion-Full model artifacts (>100 MB GitHub limit; downloadable from Kaggle: speedforceyt/aura-production-demo-bundle)
+# Edge Fast assets (15.2 MB total) remain tracked so the demo app runs out-of-the-box.
+aura_demo_app/artifacts/exp7_full_portable.pkl
+aura_demo_app/artifacts/exp8b_full_fp16.pt
+
+# Secrets & OS junk
+.env
+kaggle.json
+*.key
+*.pem
+.DS_Store
+Thumbs.db

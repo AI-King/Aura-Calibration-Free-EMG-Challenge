@@ -1,0 +1,55 @@
+{
+  "run_name": "exp8b_trimodal_2d_stft_pcen_imu_spd8_lupi",
+  "mlflow_run_id": "9119c957cc4542dc9a4c43e704719686",
+  "params": {
+    "exp": "exp8b_trimodal_dl",
+    "n_splits": 7,
+    "arch": "AuraTriModalNet",
+    "spec_shape": "16x32x48_logstft_pcen",
+    "imu_shape": "6x140",
+    "geo_dim": 199,
+    "car": true,
+    "mixup": true,
+    "specaugment": true,
+    "channel_drop": true,
+    "mod_drop": true,
+    "lupi_aux": true,
+    "dl_seeds": 3,
+    "epochs": 32
+  },
+  "metrics": {
+    "dl_oof_macro_f1": 0.6327978550276157,
+    "good22_f1": 0.7125768001534348,
+    "worst6_f1": 0.31822604371385727,
+    "fold_f1_mean": 0.6284672083467845,
+    "fold_f1_std": 0.10312418072392614,
+    "fold_f1_min": 0.45377735984389606
+  },
+  "fold_f1s": [
+    0.8053364852735331,
+    0.6215385156674763,
+    0.5459349730236684,
+    0.45377735984389606,
+    0.7034528373925376,
+    0.6281006662676063,
+    0.6411296209587737
+  ],
+  "test_class_counts": {
+    "rest": 180,
+    "open": 35,
+    "point": 35,
+    "thumb-up": 34,
+    "pinch": 33,
+    "fist": 31
+  },
+  "per_file_rest_pct": {
+    "test_1": 50.0,
+    "test_2": 60.3,
+    "test_3": 50.0,
+    "test_4": 50.0,
+    "test_5": 50.0
+  },
+  "lb_score": 0.62339,
+  "lb_private_score": 0.72557,
+  "submission_ref": 59289826
+}
