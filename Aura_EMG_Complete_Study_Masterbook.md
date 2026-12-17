@@ -79,7 +79,7 @@ This masterbook documents our end-to-end engineering solution for the **Aura: Ca
 10. **[Business Perspective, Real-World Landscape, Live Production Demo App & Tech Stack](#10-business-perspective-proposed-edge-embodiment--closed-loop-system-design)** — Two-tier hardware/SDK architecture, `19.9 ms` target per-update compute budget, 3-loop self-calibration, real-world company/ROI reality check & annotated production demo app (`aura_demo_app/`)
 11. **[Appendix: Master Symbol Glossary & Complete Workspace Asset Index](#11-appendix-master-symbol-glossary--complete-workspace-asset-index)** — Complete mathematical dictionary & clickable file/diagram index
 
-> **Editable Draw.io Source Diagrams (`diagrams/`):** [ml_pipeline_evolution_flow.drawio](diagrams/ml_pipeline_evolution_flow.drawio) | [edge_embodiment_deployment_flow.drawio](diagrams/edge_embodiment_deployment_flow.drawio) | [closed_loop_system_architecture.drawio](diagrams/closed_loop_system_architecture.drawio)
+> **Editable Draw.io Source Diagrams (`diagrams/`):** [ml_pipeline_evolution_flow.drawio](docs/diagrams/ml_pipeline_evolution_flow.drawio) | [edge_embodiment_deployment_flow.drawio](docs/diagrams/edge_embodiment_deployment_flow.drawio) | [closed_loop_system_architecture.drawio](docs/diagrams/closed_loop_system_architecture.drawio)
 
 ---
 
@@ -92,7 +92,7 @@ This masterbook documents our end-to-end engineering solution for the **Aura: Ca
   $$\mathcal{Y} = \{\texttt{rest}, \texttt{fist}, \texttt{open}, \texttt{point}, \texttt{pinch}, \texttt{thumb-up}\}$$
 * **Evaluation Metric:** **Macro-Averaged F1 Score** across `348` test windows across **5 held-out test recording files (`test_1.xlsx … test_5.xlsx`)** with **zero per-session calibration**!
 
-![Real 8-Channel Forearm sEMG Armband Hardware & Proximal Forearm Placement](masterbook_figures/real_forearm_emg_armband.png)
+![Real 8-Channel Forearm sEMG Armband Hardware & Proximal Forearm Placement](figures/masterbook_figures/real_forearm_emg_armband.png)
 
 > **Real-World Hardware Reference (8-Channel Forearm sEMG Armband):** Left: an actual 8-pod circumferential dry-electrode forearm sEMG armband (Thalmic Labs *Myo* reference form factor, pods `1–8` with internal stainless-steel surface electrodes). Right: real proximal forearm placement (`~2–3 in` below the elbow) directly over the forearm flexor/extensor muscle bellies that actuate finger pinch, fist, extension, and pointing. *(Image source: open-source Myo forearm acquisition reference from `laboratorioAI/dataAcquisition`, Escuela Politécnica Nacional.)*
 
@@ -149,7 +149,7 @@ Look at the column sets inside Train vs. Test:
 
 ### 2.4 Visual Diagram 1: Inside One `1.4s` Window (`320 × 8 -> 1 × 8` Collapse)
 
-![Inside One 1.4-Second Window: Vertical vs Horizontal Operations](averaging_320x8_visual.png)
+![Inside One 1.4-Second Window: Vertical vs Horizontal Operations](figures/eda_plots/averaging_320x8_visual.png)
 
 #### Complete Visual Reading Guide for `averaging_320x8_visual.png` (Read This First!)
 * **Why we generated this diagram:** Early on, it was confusing whether "averaging / filtering" happens across `ch1..ch8` horizontally or down the `320` millisecond rows vertically—and how `320` rows become `1` training sample.
@@ -168,7 +168,7 @@ Look at the column sets inside Train vs. Test:
 
 ### 2.5 Visual Diagram 2: Stage-1 OOF Ridge Failure vs. Bounded Tree Regression (`Fig 09`)
 
-![Fig 09: Stage-1 OOF Ridge Predictions vs True Optical Finger Curls](exp1_feature_plots/fig09_group8_stage1_ridge_oof.png)
+![Fig 09: Stage-1 OOF Ridge Predictions vs True Optical Finger Curls](figures/exp1_feature_plots/fig09_group8_stage1_ridge_oof.png)
 
 #### Complete Visual Reading Guide for `fig09_group8_stage1_ridge_oof.png`
 * **Why we plotted this:** In Exp 1, we trained linear `Ridge` regressors out-of-fold to predict the 8 missing `[0, 1]` camera finger curls from EMG + IMU. We needed to check if Stage-1 actually worked!
@@ -199,7 +199,7 @@ Look at the column sets inside Train vs. Test:
 
 ### 3.1 Visual Diagram 3: Complete Cross-Validation Architecture (`cv_strategy_visual.png`)
 
-![Trustworthy 7-Fold Session-Grouped Cross-Validation Strategy](cv_strategy_visual.png)
+![Trustworthy 7-Fold Session-Grouped Cross-Validation Strategy](figures/eda_plots/cv_strategy_visual.png)
 
 #### Complete Visual Reading Guide for `cv_strategy_visual.png`
 * **Panel 1 (Top-Left — Random Window Split vs. Session-Grouped CV):** Splitting `1.4s` windows randomly puts windows from the **same recording session** into both Train and Validation, yielding an optimistic random-split score of **`0.4619` F1**, whereas holding out whole sessions (`GroupKFold`) gives a **session-grouped CV score of `0.3573` F1** (`-0.1046` drop). *(Scope note: `0.3573` is the recorded session-grouped CV score—calling it the "true" unseen-person score or attributing the `0.1046` drop specifically to memorized skin impedance goes beyond what this split comparison alone measures, since same-session windows also share posture, band placement, noise, and temporal proximity.)*
@@ -211,9 +211,9 @@ Look at the column sets inside Train vs. Test:
 
 ### 3.2 Visual Diagrams 4 & 5: Session Fingerprint Distance (`plot_5.png`) & Z-Score Proof (`plot_4.png`)
 
-![Plot 5: Pairwise Euclidean Distance Heatmap Across 28 Training Sessions](plot_5.png)
+![Plot 5: Pairwise Euclidean Distance Heatmap Across 28 Training Sessions](figures/eda_plots/plot_5.png)
 
-![Plot 4: Raw EMG Amplitude Across 28 Sessions vs Per-Session Z-Scored Gestures](plot_4.png)
+![Plot 4: Raw EMG Amplitude Across 28 Sessions vs Per-Session Z-Scored Gestures](figures/eda_plots/plot_4.png)
 
 #### Complete Visual Reading Guide for `plot_5.png` & `plot_4.png`
 1. **How to read `plot_5.png` (`28 × 28` Euclidean Distance Matrix):**
@@ -399,7 +399,7 @@ $$
 
 ### 4.2.1 Visual Diagram 12: Complete `test_2` Channel-Profile, `srt_1` & `eig_0` Audit
 
-![Honest Check on test_2: Channel Profile, Sorted Shares, and Eigenvalue #1](exp1_feature_plots/fig_test2_rotation_and_eigenvalues.png)
+![Honest Check on test_2: Channel Profile, Sorted Shares, and Eigenvalue #1](figures/exp1_feature_plots/fig_test2_rotation_and_eigenvalues.png)
 
 #### Complete Panel-by-Panel Visual Guide for `fig_test2_rotation_and_eigenvalues.png`
 * **Panel A (Top-Left — Median L1 Amplitude Shares Across `ch1..ch8`):**
@@ -453,7 +453,7 @@ $$
 
 ### 4.3 Visual Diagram 13: Complete Exp 1 Forensic Audit (`CV = 0.4560` $\rightarrow$ `LB = 0.37968`)
 
-![Fig 10: Exp 1 Model Forensic Diagnostics Across CV and Test](exp1_feature_plots/fig10_exp1_model_diagnostics_cv_vs_test.png)
+![Fig 10: Exp 1 Model Forensic Diagnostics Across CV and Test](figures/exp1_feature_plots/fig10_exp1_model_diagnostics_cv_vs_test.png)
 
 #### Complete Panel-by-Panel Visual Guide for `fig10_exp1_model_diagnostics_cv_vs_test.png`
 * **Panel A (Top-Left — LightGBM Split Gain by Feature Group):**
@@ -478,7 +478,7 @@ $$
 
 ### 5.1.1 Visual Diagram 6: Complete 6-Panel Raw vs. Cleaned Signal Audit (`Fig 01`)
 
-![Fig 01: Raw Signal vs Preprocessing Pipeline and Fresh IMU Packets](exp1_feature_plots/fig01_raw_vs_cleaned_emg_imu.png)
+![Fig 01: Raw Signal vs Preprocessing Pipeline and Fresh IMU Packets](figures/exp1_feature_plots/fig01_raw_vs_cleaned_emg_imu.png)
 
 #### Complete Panel-by-Panel Visual Guide for `fig01_raw_vs_cleaned_emg_imu.png`
 * **Panel A1 (`FIST`, `train_1 ch4` Before High-Pass):**
@@ -497,9 +497,9 @@ $$
 
 ### 5.1.2 Visual Diagrams 7 & 8: Annotated 4-Zone PSD & Linear vs. Log Area Proof (`86.8%`!)
 
-![Annotated Welch PSD With 4 Shaded Frequency Zones](exp1_feature_plots/fig01_c1_psd_annotated.png)
+![Annotated Welch PSD With 4 Shaded Frequency Zones](figures/exp1_feature_plots/fig01_c1_psd_annotated.png)
 
-![Log Axis Illusion vs True Linear Area Under PSD Curve](exp1_feature_plots/fig01_c1_area_comparison.png)
+![Log Axis Illusion vs True Linear Area Under PSD Curve](figures/exp1_feature_plots/fig01_c1_area_comparison.png)
 
 #### Complete Visual Reading Guide for Both PSD Proof Charts
 1. **`fig01_c1_psd_annotated.png` (The 4 Frequency Bands & 3 Curves on `train_1, ch4, FIST`):**
@@ -581,7 +581,7 @@ $$P_{a\text{–}b} = \sum_{a \le f_k < b} P(f_k), \qquad \text{Band Log-Ratio} =
 
 ### 5.2.1 Visual Diagram 9: `Fig 02 BEFORE Exp 2` (Self-Contained Plot + Embedded Numbers)
 
-![Fig 02 BEFORE Exp 2: Raw Post-HP EMG With Embedded Numerical Proof](exp1_feature_plots/fig02_before_with_numbers.png)
+![Fig 02 BEFORE Exp 2: Raw Post-HP EMG With Embedded Numerical Proof](figures/exp1_feature_plots/fig02_before_with_numbers.png)
 
 #### Complete Panel-by-Panel Visual Guide for `fig02_before_with_numbers.png`
 * **Panel A (`ch1_rms` Across 28 Blue Train & 5 Red Test Files, Log Y-Axis):**
@@ -601,7 +601,7 @@ $$P_{a\text{–}b} = \sum_{a \le f_k < b} P(f_k), \qquad \text{Band Log-Ratio} =
 
 ### 5.2.2 Visual Diagram 10: `Fig 02 AFTER Exp 2` (Notch + CAR + Window-Ratio Scaling)
 
-![Fig 02 AFTER Exp 2: Cleaned Window-Ratio EMG With Embedded Numerical Proof](exp1_feature_plots/fig02_after_with_numbers.png)
+![Fig 02 AFTER Exp 2: Cleaned Window-Ratio EMG With Embedded Numerical Proof](figures/exp1_feature_plots/fig02_after_with_numbers.png)
 
 #### Complete Panel-by-Panel Visual Guide for `fig02_after_with_numbers.png`
 * **Panel A (`norm_ch1_rms` = L1 Amplitude Share, Normal LINEAR Y-Axis!):**
@@ -618,7 +618,7 @@ $$P_{a\text{–}b} = \sum_{a \le f_k < b} P(f_k), \qquad \text{Band Log-Ratio} =
 
 ### 5.2.3 Visual Diagram 11: 28 Pairwise Log-Ratios (`Fig 05` — Exp 1's #1 Feature Group at `33%` Gain!)
 
-![Fig 05: 28 Pairwise EMG Log-Ratios and Top Kruskal-Wallis Electrode Pairs](exp1_feature_plots/fig05_group4_pairwise_log_ratios.png)
+![Fig 05: 28 Pairwise EMG Log-Ratios and Top Kruskal-Wallis Electrode Pairs](figures/exp1_feature_plots/fig05_group4_pairwise_log_ratios.png)
 
 #### Complete Visual Reading Guide for `fig05_group4_pairwise_log_ratios.png`
 * **Top Row (Six $8 \times 8$ Gesture Balance Heatmaps):** Cell $(i, j)$ shows mean $\log(\text{RMS}_i / \text{RMS}_j)$ (`Red > 0` means `ch_i` louder than `ch_j`; `Blue < 0` means `ch_i` quieter; diagonal $= 0$). Notice how `FIST` turns the `ch8` bottom row deep crimson (`+0.7`) vs `OPEN` and `THUMB-UP`!
@@ -650,7 +650,7 @@ $$P_{a\text{–}b} = \sum_{a \le f_k < b} P(f_k), \qquad \text{Band Log-Ratio} =
 
 ### 6.1 Master Scorecard: Locked 7-Fold CV vs. Public LB vs. Final Private LB
 
-![Full Experiment Journey: Locked CV vs Public & Private LB and 28-Session Waterfall](masterbook_figures/fig_journey_cv_public_private_lb.png)
+![Full Experiment Journey: Locked CV vs Public & Private LB and 28-Session Waterfall](figures/masterbook_figures/fig_journey_cv_public_private_lb.png)
 
 | Exp ID | Architecture / Feature Upgrade | # Feats | Solo LGB | 28-Sess CV | Good-22 | Worst-6 | Fold 4 | Public LB | **Private LB** | MLflow / Kaggle Ref |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -674,15 +674,15 @@ $$P_{a\text{–}b} = \sum_{a \le f_k < b} P(f_k), \qquad \text{Band Log-Ratio} =
 
 ### 6.2 End-to-End Zero-Leakage ML Architecture Flowchart (`.drawio`)
 
-![End-to-End Zero-Leakage ML Pipeline Evolution Flowchart](masterbook_figures/diagram_ml_pipeline_evolution.png)
+![End-to-End Zero-Leakage ML Pipeline Evolution Flowchart](figures/masterbook_figures/diagram_ml_pipeline_evolution.png)
 
-> *Editable Draw.io Source:* [ml_pipeline_evolution_flow.drawio](diagrams/ml_pipeline_evolution_flow.drawio)
+> *Editable Draw.io Source:* [ml_pipeline_evolution_flow.drawio](docs/diagrams/ml_pipeline_evolution_flow.drawio)
 
 ---
 
 ### 6.3 Why Riemannian `SPD(8)` Geometry Dominates — And Why `MDM` (`Exp 5`) Leaked
 
-![Riemannian SPD(8) Manifold & Exp 2->7 Performance](masterbook_figures/fig_riemannian_spd_manifold_visual.png)
+![Riemannian SPD(8) Manifold & Exp 2->7 Performance](figures/masterbook_figures/fig_riemannian_spd_manifold_visual.png)
 
 1. **Why Trees Alone Struggle With Covariance Matrices:** An $8 \times 8$ covariance matrix $\mathbf{C}_i = \frac{1}{T}\mathbf{X}_i^\top \mathbf{X}_i$ lives on the **curved cone of Symmetric Positive-Definite matrices $\mathcal{P}_8$** (`SPD(8)`), not flat Euclidean space! After trace-normalizing ($\tilde{\mathbf{C}}_i = 8\,\mathbf{C}_i / \operatorname{tr}(\mathbf{C}_i) + 0.01\mathbf{I}_8$, 100% invariant to uniform gain $\alpha > 0$), each window is projected onto the flat **Euclidean Tangent Space** at the **unsupervised Log-Euclidean Fréchet Mean** $\bar{\mathbf{C}}$ (computed solely on the 24 training sessions with **zero class labels**):
    $$\mathbf{T}_i = \operatorname{upper}\!\left(\operatorname{logm}\!\left(\bar{\mathbf{C}}^{-1/2}\,\tilde{\mathbf{C}}_i\,\bar{\mathbf{C}}^{-1/2}\right)\right) \in \mathbb{R}^{36}$$
@@ -697,9 +697,9 @@ $$P_{a\text{–}b} = \sum_{a \le f_k < b} P(f_k), \qquad \text{Band Log-Ratio} =
 
 ### 6.4 Quick Chronological Checklist (Synced With `mlflow.db` & `experiments_log.csv`)
 
-![Exp 2 End-to-End Training & Offline Inference Flow](exp2_training_and_inference_flow.png)
+![Exp 2 End-to-End Training & Offline Inference Flow](figures/eda_plots/exp2_training_and_inference_flow.png)
 
-![How 1.4s Windows Are Sliced Inside One 3.0s Guided Block](overlapping_windows_visual.png)
+![How 1.4s Windows Are Sliced Inside One 3.0s Guided Block](figures/eda_plots/overlapping_windows_visual.png)
 
 - [x] **Exp 1 (`087f9b8e`):** `0.4560` CV | `0.37968` Public LB | `0.45847` Private LB (`Ref 58600850`).
 - [x] **Exp 2 (`2cb265e0`):** `0.5640` CV | `0.56877` Public LB | `0.64856` Private LB (`Ref 59154116`, clean `CAR` + `191` scale-invariant cols).
@@ -725,7 +725,7 @@ $$P_{a\text{–}b} = \sum_{a \le f_k < b} P(f_k), \qquad \text{Band Log-Ratio} =
 
 ### 7.1 Exact LightGBM TreeSHAP Autopsy (`pred_contrib=True` on Exp 6)
 
-![Exp 6 Exact LightGBM TreeSHAP Forensics Across Crash Sessions](exp1_feature_plots/fig_treeshap_worst_sessions_audit.png)
+![Exp 6 Exact LightGBM TreeSHAP Forensics Across Crash Sessions](figures/exp1_feature_plots/fig_treeshap_worst_sessions_audit.png)
 
 Why did 6 specific sessions (`S5=0.085`, `S22=0.129`, `S13=0.176`, `S16=0.253`, `S11=0.258`, `S9=0.300`) experience single-class collapses under `CAR`? Running exact LightGBM TreeSHAP (`aura-exp6-treeshap-forensics`) revealed:
 
@@ -740,7 +740,7 @@ Why did 6 specific sessions (`S5=0.085`, `S22=0.129`, `S13=0.176`, `S16=0.253`, 
 
 ### 7.2 Physical Interference Audit + 11-Row Safe Ablation Matrix (`exp6_audit_and_safe_ablations.ipynb`)
 
-![Exp 6 Safe Ablation Scorecard & 8x8 Inter-Channel Correlation Matrix](exp1_feature_plots/fig_audit_ablations_exp6.png)
+![Exp 6 Safe Ablation Scorecard & 8x8 Inter-Channel Correlation Matrix](figures/exp1_feature_plots/fig_audit_ablations_exp6.png)
 
 Rather than guessing, we built a strictly controlled 11-variant LightGBM ablation matrix guarded by **Good-22 F1** (never break healthy sessions!) and tested 4 physical hypotheses (`100 Hz` harmonic, dry-electrode impulse pops, ring adjacency / `±1` cyclic rotation, and Stage-1 stacking leakage):
 
@@ -760,7 +760,7 @@ Rather than guessing, we built a strictly controlled 11-variant LightGBM ablatio
 
 ### 7.3 The Hidden Monster (`CMR` + `±3.5 MAD`) & The `Exp 7` (`0.75718` Private LB) "Trust Your CV" Case Study
 
-![Dry-Electrode Impulse Pops: CAR vs CMR & ±3.5 MAD Winsorization](masterbook_figures/fig_cmr_vs_car_mad_pop_physics.png)
+![Dry-Electrode Impulse Pops: CAR vs CMR & ±3.5 MAD Winsorization](figures/masterbook_figures/fig_cmr_vs_car_mad_pop_physics.png)
 
 1. **Physical Discovery (`Cell 4`):** Worst sessions and several test files exhibit elevated **dry-electrode impulse pops** (`Pop/MAD` Median & P90, plus Median Kurtosis — matching `fig_cmr_vs_car_mad_pop_physics.png` Panel C):
    * **`Good-22 (Val)`:** `Pop/MAD` Med = `6.90`, P90 = `13.71`, Kurt Med = `1.63`
@@ -806,7 +806,7 @@ BirdCLEF (cross-microphone noisy bird spectrograms) shares the exact physics of 
 
 ### 8.2 Solo DL (`Exp 8`) $\rightarrow$ Tri-Modal DL (`Exp 8b`)
 
-![Deep Learning Progression & Exp 8b Tri-Modal Architecture](masterbook_figures/fig_dl_2d_stft_trimodal_architecture.png)
+![Deep Learning Progression & Exp 8b Tri-Modal Architecture](figures/masterbook_figures/fig_dl_2d_stft_trimodal_architecture.png)
 
 * **Exp 8 Solo DL (`Aura2DSpectroSEDNet`, `0.5644 CV / 0.56743 Pub / 0.55232 Priv`):** Even with **zero trees** and **zero Riemannian matrices**, pure 2D-STFT DL matched our entire 4-model Exp 2 ensemble (`0.5640`), lifted `Fold 5` to `0.7498`, beat Exp 4 & Exp 6 on `Worst-6` (`0.2657`), achieved strong `open` (`0.717`) & `pinch` (`0.497`) recall, and when blended `30%` with `Exp 4+6` pushed `CAR`-ensemble CV **`+0.0132` (`0.6227 -> 0.6359`, Good-22 `0.7303`, Priv LB `0.72203`)** — while pairing **`75% Exp 7 + 25% Exp 8 DL`** reached our highest local CV (**`0.6615` Pooled CV / `0.7514` Good-22 / `0.4712` Fold 4**, `0.75213` Private LB).
 * **Exp 8b Solo Tri-Modal DL (`AuraTriModalNet`, `0.6328 CV / 0.62339 Pub / 0.72557 Priv`, `Ref 59289826`):** Adding Stream 1 (`16ch Log-STFT + PCEN`) + Stream 2 (`6ch 100 Hz IMU` 1D ResNet) + Stream 3 (`199-d` 4-Band `SPD(8)` + Ratios Gated ResMLP + Modality Dropout) + LUPI optical auxiliary loss delivered a **massive `+0.0684` CV / `+0.17325` Private LB leap over `Exp 8` (`0.55232 -> 0.72557`)** and **`+0.1907` CV over `Exp 4 1D-NN`**! With **zero trees**, `Exp 8b` set an **all-time record `Worst-6 = 0.3182`** (beating Exp 7 `0.3114`), hit `Fold 1 = 0.8053`, `open F1 = 0.756`, super-clean `50.0%` REST across `test_1/3/4/5` (`60.3%` on `test_2`), and beat **Exp 4 (`0.71378`), Exp 4+6 (`0.72471`), and Exp 4+6+8 (`0.72203`)** on Final Private LB!
@@ -856,9 +856,9 @@ From a product and venture perspective, PiEEG didn't host a Kaggle competition j
 
 ### 10.1 Two-Tier Edge Hardware & App Embodiment Architecture
 
-![Real-World Product Embodiment Architecture](masterbook_figures/diagram_edge_embodiment_deployment.png)
+![Real-World Product Embodiment Architecture](figures/masterbook_figures/diagram_edge_embodiment_deployment.png)
 
-> *Editable Draw.io Source:* [edge_embodiment_deployment_flow.drawio](diagrams/edge_embodiment_deployment_flow.drawio)
+> *Editable Draw.io Source:* [edge_embodiment_deployment_flow.drawio](docs/diagrams/edge_embodiment_deployment_flow.drawio)
 
 * **Tier 1 — Wristband MCU (`nRF52840 / STM32` + `ADS1299` 8-ch 24-bit ADC + 6-Axis IMU):**
   * Samples dry forearm sEMG (`228 Hz`) and wrist IMU (`93 Hz`). Notice **zero camera/optical hardware is needed at inference time** — the training optical rig was used solely as **LUPI** during model development!
@@ -868,7 +868,7 @@ From a product and venture perspective, PiEEG didn't host a Kaggle competition j
   * Maintains a **causal `1.4s` sliding ring buffer** stepped every `50–100 ms` (`10–20 Hz` prediction rate — zero future lookahead!).
   * Runs compiled DSP (`Detrend -> 20 Hz HP -> 50/100 Hz Notch -> CMR -> ±3.5 MAD -> 4-Band SPD(8)`), `ONNX INT8 / TreeLite` models (`< 25 MB` RAM footprint), and a **Confidence Gate ($p \ge \tau$) + $K=3$ Frame Hysteresis Debouncer** before emitting `OpenXR` / Unity / prosthetic commands.
 
-![Target Per-Update Processing Budget & Illustrative Commercial Value](masterbook_figures/fig_business_roi_and_latency_budget.png)
+![Target Per-Update Processing Budget & Illustrative Commercial Value](figures/masterbook_figures/fig_business_roi_and_latency_budget.png)
 
 * **Target Per-Update Processing Budget (`19.9 ms` Design Target — Not Yet Benchmarked on Hardware):** `BLE 5.3 (4.4 ms)` + `Single-Window DSP (1.8 ms)` + `4-Band MAD-SPD(8) & Core (3.5 ms)` + `ONNX INT8 Inference (6.2 ms)` + `Confidence Gate & UI (4.0 ms)` = **`19.9 ms`** per inference update (within a `25 ms` per-update compute target).
 * **Important Distinction — Gesture-Onset-to-Command Latency:** With a `50–100 ms` sliding hop and a **$K=3$ consecutive-frame confirmation rule**, the 3rd qualifying prediction arrives **`100–200 ms` after the first qualifying window** (plus any physiological EMG onset ramp). True end-to-end gesture-onset-to-command latency therefore requires separate on-device benchmarking!
@@ -894,9 +894,9 @@ From a product and venture perspective, PiEEG didn't host a Kaggle competition j
 
 ### 10.3 Closed-Loop Neuro-Motor Control & Silent Unsupervised Self-Calibration System
 
-![Dual-Timescale Closed-Loop Neuro-Motor & Silent Self-Calibration System](masterbook_figures/diagram_closed_loop_system.png)
+![Dual-Timescale Closed-Loop Neuro-Motor & Silent Self-Calibration System](figures/masterbook_figures/diagram_closed_loop_system.png)
 
-> *Editable Draw.io Source:* [closed_loop_system_architecture.drawio](diagrams/closed_loop_system_architecture.drawio)
+> *Editable Draw.io Source:* [closed_loop_system_architecture.drawio](docs/diagrams/closed_loop_system_architecture.drawio)
 
 A great wearable product doesn't stop at open-loop inference (`Exp 7` works at `t = 0` with zero user data) — once a human wears the band, the system closes **three nested feedback loops**:
 
@@ -937,7 +937,7 @@ A great wearable product doesn't stop at open-loop inference (`Exp 7` works at `
 
 To demonstrate end-to-end ML systems engineering beyond offline Kaggle notebooks, we packaged our winning **70% `Exp 7` (`CMR + MAD` 4-Band Riemannian GBDT) + 30% `Exp 8b` (`AuraTriModalNet`)** ensemble into a containerized, resource-efficient web application ([aura_demo_app/README.md](aura_demo_app/README.md)) that replays all **5 unseen Kaggle test users (`test_1..test_5`)** in real time with zero per-user calibration.
 
-![Aura Production Demo App — Annotated Architecture & Live UI Walkthrough](masterbook_figures/fig_aura_demo_app_annotated.png)
+![Aura Production Demo App — Annotated Architecture & Live UI Walkthrough](figures/masterbook_figures/fig_aura_demo_app_annotated.png)
 
 #### Annotated UI Walkthrough (Key Highlights)
 1. **Zero-Calibration Multi-Wearer Replay (`#1` & `#5`):** Switch live across all 5 held-out test recordings (`Alex / test_1` through `Zoe / test_5`) with zero recalibration, 4 classic monochrome themes (`Obsidian`, `Porcelain`, `Slate`, `Sandstone`), and race-free WebSocket replay controls (`0.5× = 2400 ms`, `1× = 1400 ms` natural window pace, `2× = 700 ms`).
@@ -1011,13 +1011,13 @@ To demonstrate end-to-end ML systems engineering beyond offline Kaggle notebooks
 
 | Asset | Purpose |
 | :--- | :--- |
-| [training_pipeline_exp7.ipynb](training_pipeline_exp7.ipynb) | **#1 Solo Pipeline Private LB (`0.75718`) & `0.6436` CV** — `CMR + 100 Hz Notch + ±3.5 MAD` 4-Band FB-Riem (`0` Stage-1) |
-| [training_pipeline_exp4.ipynb](training_pipeline_exp4.ipynb) / [training_pipeline_exp6.ipynb](training_pipeline_exp6.ipynb) | Clean `CAR` Riemannian baselines feeding our **`0.69314` Public LB** `50/50` blend |
-| [exp6_treeshap_forensics.ipynb](exp6_treeshap_forensics.ipynb) / [exp6_audit_and_safe_ablations.ipynb](exp6_audit_and_safe_ablations.ipynb) | Exact LightGBM TreeSHAP forensics + Physical Audit + 11-Variant Safe Ablation Matrix |
-| [training_pipeline_exp8_dl.ipynb](training_pipeline_exp8_dl.ipynb) | Solo 3-Seed `Aura2DSpectroSEDNet` (`0.5644 CV / 0.56743 Pub / 0.55232 Priv`) |
-| [training_pipeline_exp8b_trimodal_dl.ipynb](training_pipeline_exp8b_trimodal_dl.ipynb) | **Solo Tri-Modal DL (`0.6328 CV / 0.72557 Priv / Worst-6 0.3182 #1`)** — `16ch LogSTFT+PCEN + 1D-IMU + 4-Band SPD(8) + LUPI` |
-| [submission_exp7_exp8b_70_30.csv](submissions/submission_exp7_exp8b_70_30.csv) | **ALL-TIME #1 Private LB (`0.76828`, `Ref 59289885`)** — 70% `Exp 7` (`CMR+MAD` GBDT) + 30% `Exp 8b` (`Tri-Modal` DL) |
-| [inference_kaggle_exp7.ipynb](inference_kaggle_exp7.ipynb) / [inference_kaggle_exp4_exp6_exp8dl_blend.ipynb](inference_kaggle_exp4_exp6_exp8dl_blend.ipynb) | Offline CPU Kaggle inference notebooks (`348/348` exact parity verified) |
+| [training_pipeline_exp7.ipynb](notebooks/training/training_pipeline_exp7.ipynb) | **#1 Solo Pipeline Private LB (`0.75718`) & `0.6436` CV** — `CMR + 100 Hz Notch + ±3.5 MAD` 4-Band FB-Riem (`0` Stage-1) |
+| [training_pipeline_exp4.ipynb](notebooks/training/training_pipeline_exp4.ipynb) / [training_pipeline_exp6.ipynb](notebooks/training/training_pipeline_exp6.ipynb) | Clean `CAR` Riemannian baselines feeding our **`0.69314` Public LB** `50/50` blend |
+| [exp6_treeshap_forensics.ipynb](notebooks/eda/exp6_treeshap_forensics.ipynb) / [exp6_audit_and_safe_ablations.ipynb](notebooks/eda/exp6_audit_and_safe_ablations.ipynb) | Exact LightGBM TreeSHAP forensics + Physical Audit + 11-Variant Safe Ablation Matrix |
+| [training_pipeline_exp8_dl.ipynb](notebooks/training/training_pipeline_exp8_dl.ipynb) | Solo 3-Seed `Aura2DSpectroSEDNet` (`0.5644 CV / 0.56743 Pub / 0.55232 Priv`) |
+| [training_pipeline_exp8b_trimodal_dl.ipynb](notebooks/training/training_pipeline_exp8b_trimodal_dl.ipynb) | **Solo Tri-Modal DL (`0.6328 CV / 0.72557 Priv / Worst-6 0.3182 #1`)** — `16ch LogSTFT+PCEN + 1D-IMU + 4-Band SPD(8) + LUPI` |
+| [submission_exp7_exp8b_70_30.csv](experiments/submissions/submission_exp7_exp8b_70_30.csv) | **ALL-TIME #1 Private LB (`0.76828`, `Ref 59289885`)** — 70% `Exp 7` (`CMR+MAD` GBDT) + 30% `Exp 8b` (`Tri-Modal` DL) |
+| [inference_kaggle_exp7.ipynb](notebooks/inference/inference_kaggle_exp7.ipynb) / [inference_kaggle_exp4_exp6_exp8dl_blend.ipynb](notebooks/inference/inference_kaggle_exp4_exp6_exp8dl_blend.ipynb) | Offline CPU Kaggle inference notebooks (`348/348` exact parity verified) |
 | [aura_demo_app/README.md](aura_demo_app/README.md) & [aura_demo_app/Dockerfile](aura_demo_app/Dockerfile) | Containerized React 18 + TypeScript + FastAPI WebSocket production demo app (`15.9 MB` Edge assets, `348/348` Champion gesture labels reproduced, `6/6` pytest suite) |
-| [ANTIGRAVITY_PROJECT_HANDOFF_CONTEXT.md](ANTIGRAVITY_PROJECT_HANDOFF_CONTEXT.md) | Portable project handoff & study context pack for archiving/continuing on another PC |
-| [experiments_log.csv](experiments_log.csv) & `mlflow.db` | Complete reproducible metric ledger across all 15 logged experiments & late blends |
+| [ANTIGRAVITY_PROJECT_HANDOFF_CONTEXT.md](docs/ANTIGRAVITY_PROJECT_HANDOFF_CONTEXT.md) | Portable project handoff & study context pack for archiving/continuing on another PC |
+| [experiments_log.csv](experiments/experiments_log.csv) & `mlflow.db` | Complete reproducible metric ledger across all 15 logged experiments & late blends |

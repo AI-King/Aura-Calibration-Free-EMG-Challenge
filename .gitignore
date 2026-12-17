@@ -3,12 +3,17 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+.ruff_cache/
 .venv/
 venv/
 env/
 
 # Jupyter checkpoints
 .ipynb_checkpoints/
+
+# Local MLflow binary tracking artifacts (structured summaries live in experiments/)
+mlflow.db
+mlruns/
 
 # Frontend dependencies (compiled static bundle lives in aura_demo_app/static/)
 aura_demo_app/frontend/node_modules/

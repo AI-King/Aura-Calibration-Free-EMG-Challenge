@@ -1,9 +1,10 @@
 """FastAPI Production Backend + WebSocket Real-Time Multi-User Biosignal Streamer."""
+
 from __future__ import annotations
 
 import asyncio
-from contextlib import asynccontextmanager
 import os
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import Any
 
@@ -100,7 +101,11 @@ def predict(req: PredictRequest) -> PredictResponse:
         waveform_view=req.waveform_view,
     )
     ref_g = w["champion_ref_gesture"]
-    matches = (res["predicted_gesture"] == ref_g) if (ref_g is not None and req.pop_sigma == 0.0) else None
+    matches = (
+        (res["predicted_gesture"] == ref_g)
+        if (ref_g is not None and req.pop_sigma == 0.0)
+        else None
+    )
     return PredictResponse(
         user_id=w["user_id"],
         action_index=w["action_index"],
@@ -125,11 +130,15 @@ def predict(req: PredictRequest) -> PredictResponse:
 
 
 @app.get("/api/benchmark")
-def benchmark(user_id: str = "test_2", n_windows: int = 12, mode: str = "edge_fast") -> dict[str, Any]:
+def benchmark(
+    user_id: str = "test_2", n_windows: int = 12, mode: str = "edge_fast"
+) -> dict[str, Any]:
     """Run a live reproducible CPU latency & agreement benchmark on real user windows."""
     st, eng = _ensure_loaded()
     if mode not in eng.available_modes:
-        raise HTTPException(status_code=400, detail=f"Mode '{mode}' unavailable. Options: {eng.available_modes}")
+        raise HTTPException(
+            status_code=400, detail=f"Mode '{mode}' unavailable. Options: {eng.available_modes}"
+        )
     n = max(1, min(int(n_windows), 60))
     totals, dsps, feats, infs = [], [], [], []
     agree = 0
@@ -200,7 +209,15 @@ async def stream_biosignals(ws: WebSocket) -> None:
                 last_debounced_key = None
                 last_deb_state = None
                 control_seq += 1
-            for k in ("mode", "playing", "interval_ms", "gain_mult", "pop_sigma", "pop_channel", "waveform_view"):
+            for k in (
+                "mode",
+                "playing",
+                "interval_ms",
+                "gain_mult",
+                "pop_sigma",
+                "pop_channel",
+                "waveform_view",
+            ):
                 if k in msg:
                     cfg[k] = msg[k]
                     control_seq += 1
@@ -209,7 +226,9 @@ async def stream_biosignals(ws: WebSocket) -> None:
                 cfg["k_frames"] = int(msg.get("k_frames", cfg["k_frames"]))
                 debouncer.tau = cfg["tau"]
                 debouncer.k_frames = max(1, cfg["k_frames"])
-                debouncer.history = type(debouncer.history)(debouncer.history, maxlen=debouncer.k_frames)
+                debouncer.history = type(debouncer.history)(
+                    debouncer.history, maxlen=debouncer.k_frames
+                )
                 control_seq += 1
             if "step_action" in msg and msg["step_action"] is not None:
                 action_idx = int(msg["step_action"])
@@ -267,10 +286,10 @@ async def stream_biosignals(ws: WebSocket) -> None:
                     action_idx = (w["action_index"] + 1) % w["n_user_actions"]
                 if control_seq != emit_seq:
                     continue
-            try:
-                await asyncio.wait_for(wake_event.wait(), timeout=max(0.12, float(cfg["interval_ms"]) / 1000.0))
-            except asyncio.TimeoutError:
-                pass
+            with suppress(asyncio.TimeoutError):
+                await asyncio.wait_for(
+                    wake_event.wait(), timeout=max(0.12, float(cfg["interval_ms"]) / 1000.0)
+                )
     except WebSocketDisconnect:
         pass
     finally:

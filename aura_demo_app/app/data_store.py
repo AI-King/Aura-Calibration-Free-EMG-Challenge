@@ -3,6 +3,7 @@
 Loads the pre-packed `test_users_pack.npz` (~4 MB containing all 348 real actions across
 test_1..test_5) in < 15 ms with < 8 MB RAM.
 """
+
 from __future__ import annotations
 
 import json
@@ -13,13 +14,32 @@ import numpy as np
 
 from .dsp import CLASSES
 
-
 USER_PERSONAS: dict[str, dict[str, str]] = {
-    "test_1": {"label": "User 1 (test_1)", "badge": "Clean Contact", "note": "Low-pop baseline user (60 actions)"},
-    "test_2": {"label": "User 2 (test_2)", "badge": "High Dry-Pop", "note": "Severe dry-electrode spikes & kurtosis (58 actions)"},
-    "test_3": {"label": "User 3 (test_3)", "badge": "Extended Session", "note": "Long multi-gesture session (110 actions)"},
-    "test_4": {"label": "User 4 (test_4)", "badge": "Moderate Drift", "note": "Standard calibration-free wearer (60 actions)"},
-    "test_5": {"label": "User 5 (test_5)", "badge": "High Kurtosis", "note": "Heavy-tailed dry-electrode artifacts (60 actions)"},
+    "test_1": {
+        "label": "User 1 (test_1)",
+        "badge": "Clean Contact",
+        "note": "Low-pop baseline user (60 actions)",
+    },
+    "test_2": {
+        "label": "User 2 (test_2)",
+        "badge": "High Dry-Pop",
+        "note": "Severe dry-electrode spikes & kurtosis (58 actions)",
+    },
+    "test_3": {
+        "label": "User 3 (test_3)",
+        "badge": "Extended Session",
+        "note": "Long multi-gesture session (110 actions)",
+    },
+    "test_4": {
+        "label": "User 4 (test_4)",
+        "badge": "Moderate Drift",
+        "note": "Standard calibration-free wearer (60 actions)",
+    },
+    "test_5": {
+        "label": "User 5 (test_5)",
+        "badge": "High Kurtosis",
+        "note": "Heavy-tailed dry-electrode artifacts (60 actions)",
+    },
 }
 
 
@@ -79,7 +99,9 @@ class MultiUserTestStore:
 
     def get_window(self, user_id: str, action_index: int) -> dict[str, Any]:
         if user_id not in self.user_indices:
-            raise KeyError(f"Unknown user_id '{user_id}'. Available: {list(self.user_indices.keys())}")
+            raise KeyError(
+                f"Unknown user_id '{user_id}'. Available: {list(self.user_indices.keys())}"
+            )
         idxs = self.user_indices[user_id]
         local_idx = int(action_index) % len(idxs)
         g_idx = idxs[local_idx]

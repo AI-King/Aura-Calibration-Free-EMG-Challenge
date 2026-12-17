@@ -7,6 +7,7 @@
   Exp 7 (21 LGB + 21 pure-NumPy CAT + 21 XGB + 14 1D-NN) 70%
   + Exp 8b (21 AuraTriModalNet) 30% = exact 0.76828 Private LB champion!
 """
+
 from __future__ import annotations
 
 import os
@@ -100,7 +101,9 @@ def predict_catboost_numpy(cb_dict: dict[str, Any], X: np.ndarray) -> np.ndarray
 class SEBlock1D(nn.Module):
     def __init__(self, c: int, r: int = 8):
         super().__init__()
-        self.fc = nn.Sequential(nn.Linear(c, c // r), nn.ReLU(True), nn.Linear(c // r, c), nn.Sigmoid())
+        self.fc = nn.Sequential(
+            nn.Linear(c, c // r), nn.ReLU(True), nn.Linear(c // r, c), nn.Sigmoid()
+        )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return x * self.fc(x.mean(dim=-1)).unsqueeze(-1)
@@ -131,12 +134,16 @@ class ResBlock1DSE(nn.Module):
 class AuraSEResNetBiGRU(nn.Module):
     def __init__(self, in_c: int = 22, n_cls: int = 6, n_aux: int = 8):
         super().__init__()
-        self.stem = nn.Sequential(nn.Conv1d(in_c, 64, 7, padding=3, bias=False), nn.BatchNorm1d(64), nn.GELU())
+        self.stem = nn.Sequential(
+            nn.Conv1d(in_c, 64, 7, padding=3, bias=False), nn.BatchNorm1d(64), nn.GELU()
+        )
         self.b1 = ResBlock1DSE(64, 64, 5, 2)
         self.b2 = ResBlock1DSE(64, 128, 5, 2)
         self.b3 = ResBlock1DSE(128, 128, 3, 1)
         self.gru = nn.GRU(128, 64, batch_first=True, bidirectional=True)
-        self.head_cls = nn.Sequential(nn.Dropout(0.35), nn.Linear(256, 64), nn.GELU(), nn.Dropout(0.2), nn.Linear(64, n_cls))
+        self.head_cls = nn.Sequential(
+            nn.Dropout(0.35), nn.Linear(256, 64), nn.GELU(), nn.Dropout(0.2), nn.Linear(64, n_cls)
+        )
         self.head_aux = nn.Sequential(nn.Linear(256, 64), nn.GELU(), nn.Linear(64, n_aux))
 
     def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
@@ -149,7 +156,9 @@ class AuraSEResNetBiGRU(nn.Module):
 class SE2D(nn.Module):
     def __init__(self, c: int, r: int = 8):
         super().__init__()
-        self.fc = nn.Sequential(nn.Linear(c, max(c // r, 4)), nn.ReLU(True), nn.Linear(max(c // r, 4), c), nn.Sigmoid())
+        self.fc = nn.Sequential(
+            nn.Linear(c, max(c // r, 4)), nn.ReLU(True), nn.Linear(max(c // r, 4), c), nn.Sigmoid()
+        )
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         return x * self.fc(x.mean(dim=(2, 3))).unsqueeze(-1).unsqueeze(-1)
@@ -201,26 +210,45 @@ class ResBlock1DSimple(nn.Module):
 class AuraTriModalNet(nn.Module):
     def __init__(self, geo_dim: int = 199, n_cls: int = 6, n_aux: int = 8):
         super().__init__()
-        self.emg_stem = nn.Sequential(nn.Conv2d(16, 48, 3, padding=1, bias=False), nn.BatchNorm2d(48), nn.GELU())
+        self.emg_stem = nn.Sequential(
+            nn.Conv2d(16, 48, 3, padding=1, bias=False), nn.BatchNorm2d(48), nn.GELU()
+        )
         self.e1 = ResBlock2D(48, 64, stride=(2, 2))
         self.e2 = ResBlock2D(64, 112, stride=(2, 2))
         self.e3 = ResBlock2D(112, 160, stride=(2, 1))
         self.sed_att = nn.Sequential(nn.Linear(160, 64), nn.Tanh(), nn.Linear(64, 1))
 
-        self.imu_stem = nn.Sequential(nn.Conv1d(6, 32, 7, padding=3, bias=False), nn.BatchNorm1d(32), nn.GELU())
+        self.imu_stem = nn.Sequential(
+            nn.Conv1d(6, 32, 7, padding=3, bias=False), nn.BatchNorm1d(32), nn.GELU()
+        )
         self.i1 = ResBlock1DSimple(32, 48, k=5, s=2)
         self.i2 = ResBlock1DSimple(48, 64, k=5, s=2)
 
-        self.geo_in = nn.Sequential(nn.Linear(geo_dim, 160), nn.LayerNorm(160), nn.SiLU(), nn.Dropout(0.35))
+        self.geo_in = nn.Sequential(
+            nn.Linear(geo_dim, 160), nn.LayerNorm(160), nn.SiLU(), nn.Dropout(0.35)
+        )
         self.geo_res = nn.Sequential(
-            nn.Linear(160, 160), nn.LayerNorm(160), nn.SiLU(), nn.Dropout(0.35), nn.Linear(160, 160), nn.LayerNorm(160)
+            nn.Linear(160, 160),
+            nn.LayerNorm(160),
+            nn.SiLU(),
+            nn.Dropout(0.35),
+            nn.Linear(160, 160),
+            nn.LayerNorm(160),
         )
 
         self.fuse_norm = nn.LayerNorm(608)
-        self.head_cls = nn.Sequential(nn.Dropout(0.40), nn.Linear(608, 160), nn.GELU(), nn.Dropout(0.25), nn.Linear(160, n_cls))
+        self.head_cls = nn.Sequential(
+            nn.Dropout(0.40),
+            nn.Linear(608, 160),
+            nn.GELU(),
+            nn.Dropout(0.25),
+            nn.Linear(160, n_cls),
+        )
         self.head_aux = nn.Sequential(nn.Linear(608, 64), nn.GELU(), nn.Linear(64, n_aux))
 
-    def forward(self, sp: torch.Tensor, im: torch.Tensor, geo: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    def forward(
+        self, sp: torch.Tensor, im: torch.Tensor, geo: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
         h = self.e3(self.e2(self.e1(self.emg_stem(sp))))
         h_t = h.mean(dim=2).permute(0, 2, 1)
         att_w = F.softmax(self.sed_att(h_t), dim=1)
@@ -257,7 +285,9 @@ class _LoadedTier:
         self.refs7: np.ndarray = b7["fold_band_refs"]
         self.n_folds7 = len(self.refs7)
 
-        self.lgb_boosters = [[lgb.Booster(model_str=s) for s in fold_s] for fold_s in b7["lgb_strs"]]
+        self.lgb_boosters = [
+            [lgb.Booster(model_str=s) for s in fold_s] for fold_s in b7["lgb_strs"]
+        ]
         self.xgb_boosters = []
         for fold_u in b7["xgb_ubjs"]:
             f_list = []
@@ -269,7 +299,8 @@ class _LoadedTier:
             self.xgb_boosters.append(f_list)
         self.cat_nps = b7["cat_np"]
         self.nn7_models = [
-            [_load_fp16_state(AuraSEResNetBiGRU(22, 6, 8), st) for st in fold_st] for fold_st in b7["nn_fp16"]
+            [_load_fp16_state(AuraSEResNetBiGRU(22, 6, 8), st) for st in fold_st]
+            for fold_st in b7["nn_fp16"]
         ]
 
         self.refs8b: np.ndarray = b8b["fold_band_refs"]
@@ -337,7 +368,9 @@ class AuraInferenceEngine:
 
         # 1. Single-Window DSP (+ optional live stress-test perturbation)
         t0 = time.perf_counter()
-        emg_in = apply_stress_perturbation(emg_raw, gain_mult=gain_mult, pop_sigma=pop_sigma, pop_channel=pop_channel)
+        emg_in = apply_stress_perturbation(
+            emg_raw, gain_mult=gain_mult, pop_sigma=pop_sigma, pop_channel=pop_channel
+        )
         win = clean_window_dual(t_arr, imu_new_arr, emg_in, imu_raw)
         t1 = time.perf_counter()
 
@@ -363,7 +396,9 @@ class AuraInferenceEngine:
 
         with torch.inference_mode():
             for f in range(tier.n_folds7):
-                r7 = np.hstack([project_tangent_space(c_fb7[:, b], tier.refs7[f, b]) for b in range(4)])
+                r7 = np.hstack(
+                    [project_tangent_space(c_fb7[:, b], tier.refs7[f, b]) for b in range(4)]
+                )
                 x_tab = np.hstack([x_core7, r7])
                 dmat = xgb.DMatrix(x_tab)
 
@@ -389,13 +424,19 @@ class AuraInferenceEngine:
             sp_t = torch.from_numpy(sp8b)
             im_t = torch.from_numpy(im8b)
             for f in range(tier.n_folds8b):
-                r8b = np.hstack([project_tangent_space(c_fb8b[:, b], tier.refs8b[f, b]) for b in range(4)])
+                r8b = np.hstack(
+                    [project_tangent_space(c_fb8b[:, b], tier.refs8b[f, b]) for b in range(4)]
+                )
                 g_raw = np.hstack([r8b, st8b])
-                g_std = np.clip((g_raw - tier.sc_means8b[f]) / (tier.sc_scales8b[f] + 1e-12), -6.0, 6.0).astype(np.float32)
+                g_std = np.clip(
+                    (g_raw - tier.sc_means8b[f]) / (tier.sc_scales8b[f] + 1e-12), -6.0, 6.0
+                ).astype(np.float32)
                 g_t = torch.from_numpy(g_std)
                 n_dl = len(tier.dl8b_models[f])
                 for net in tier.dl8b_models[f]:
-                    p_exp8b += F.softmax(net(sp_t, im_t, g_t)[0], dim=-1).numpy() / (tier.n_folds8b * n_dl)
+                    p_exp8b += F.softmax(net(sp_t, im_t, g_t)[0], dim=-1).numpy() / (
+                        tier.n_folds8b * n_dl
+                    )
 
         p_blend = (0.70 * p_exp7 + 0.30 * p_exp8b)[0]
         p_exp7_1d = p_exp7[0]
@@ -426,7 +467,9 @@ class AuraInferenceEngine:
             "confidence": round(float(p_blend[pred_idx]), 4),
             "probabilities": {c: round(float(p_blend[i]), 4) for i, c in enumerate(CLASSES)},
             "exp7_probabilities": {c: round(float(p_exp7_1d[i]), 4) for i, c in enumerate(CLASSES)},
-            "exp8b_probabilities": {c: round(float(p_exp8b_1d[i]), 4) for i, c in enumerate(CLASSES)},
+            "exp8b_probabilities": {
+                c: round(float(p_exp8b_1d[i]), 4) for i, c in enumerate(CLASSES)
+            },
             "pop_mad_peak": round(float(win["pop_mad_peak"]), 2),
             "ui_telemetry": ui_tel,
             "latency": {

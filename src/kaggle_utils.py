@@ -10,10 +10,17 @@ Provides:
   - submit_csv(competition, csv_path, message)
   - list_submissions(competition)
 """
+
 import os
+
 import requests
 from kagglesdk import KaggleClient
 from kagglesdk.blobs.types.blob_api_service import ApiBlobType, ApiStartBlobUploadRequest
+from kagglesdk.competitions.types.competition_api_service import (
+    ApiCreateSubmissionRequest,
+    ApiListSubmissionsRequest,
+    ApiStartSubmissionUploadRequest,
+)
 from kagglesdk.datasets.types.dataset_api_service import (
     ApiCreateDatasetRequest,
     ApiCreateDatasetVersionRequest,
@@ -26,11 +33,6 @@ from kagglesdk.kernels.types.kernels_api_service import (
     ApiGetKernelSessionStatusRequest,
     ApiListKernelSessionOutputRequest,
     ApiSaveKernelRequest,
-)
-from kagglesdk.competitions.types.competition_api_service import (
-    ApiCreateSubmissionRequest,
-    ApiListSubmissionsRequest,
-    ApiStartSubmissionUploadRequest,
 )
 
 
@@ -63,7 +65,7 @@ def upload_dataset_folder(folder, ref, title, notes="update", subtitle=None):
         p = os.path.join(folder, name)
         if os.path.isfile(p):
             tokens.append(_upload_blob(client, p, ApiBlobType.DATASET))
-            print("uploaded", name, f"{os.path.getsize(p)/1e6:.2f} MB")
+            print("uploaded", name, f"{os.path.getsize(p) / 1e6:.2f} MB")
 
     exists = True
     try:
@@ -111,10 +113,18 @@ def download_dataset_file(owner, slug, file_name, out_path):
     return out_path
 
 
-def push_notebook_kernel(nb_path, slug, title, competition_sources=None, dataset_sources=None, enable_gpu=False, enable_internet=False):
+def push_notebook_kernel(
+    nb_path,
+    slug,
+    title,
+    competition_sources=None,
+    dataset_sources=None,
+    enable_gpu=False,
+    enable_internet=False,
+):
     """Push and execute a Jupyter notebook on Kaggle Kernels."""
     client = KaggleClient()
-    with open(nb_path, "r", encoding="utf-8") as f:
+    with open(nb_path, encoding="utf-8") as f:
         nb_text = f.read()
     req = ApiSaveKernelRequest()
     req.slug = slug

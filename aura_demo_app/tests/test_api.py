@@ -8,6 +8,7 @@ Verifies:
   5. Exact Champion parity against our Kaggle 0.76828 Private LB submission
   6. Live WebSocket /ws/stream real-time streaming & mid-stream user switching
 """
+
 from __future__ import annotations
 
 import sys
@@ -55,19 +56,33 @@ def test_health_and_users() -> None:
 
 
 def test_predict_edge_fast_and_10x_scale_invariance() -> None:
-    r1 = client.post("/api/predict", json={"user_id": "test_1", "action_index": 4, "mode": "edge_fast", "gain_mult": 1.0})
-    r10 = client.post("/api/predict", json={"user_id": "test_1", "action_index": 4, "mode": "edge_fast", "gain_mult": 10.0})
+    r1 = client.post(
+        "/api/predict",
+        json={"user_id": "test_1", "action_index": 4, "mode": "edge_fast", "gain_mult": 1.0},
+    )
+    r10 = client.post(
+        "/api/predict",
+        json={"user_id": "test_1", "action_index": 4, "mode": "edge_fast", "gain_mult": 10.0},
+    )
     assert r1.status_code == 200 and r10.status_code == 200
     b1, b10 = r1.json(), r10.json()
     assert b1["predicted_gesture"] == b10["predicted_gesture"]
-    max_prob_diff = max(abs(b1["probabilities"][k] - b10["probabilities"][k]) for k in b1["probabilities"])
+    max_prob_diff = max(
+        abs(b1["probabilities"][k] - b10["probabilities"][k]) for k in b1["probabilities"]
+    )
     assert max_prob_diff < 1e-3, f"10x scale invariance drifted by {max_prob_diff}"
 
 
 def test_pop_injection_car_vs_cmr_physics() -> None:
     r = client.post(
         "/api/predict",
-        json={"user_id": "test_1", "action_index": 2, "mode": "edge_fast", "pop_sigma": 22.0, "pop_channel": 0},
+        json={
+            "user_id": "test_1",
+            "action_index": 2,
+            "mode": "edge_fast",
+            "pop_sigma": 22.0,
+            "pop_channel": 0,
+        },
     )
     assert r.status_code == 200
     b = r.json()
@@ -82,10 +97,14 @@ def test_champion_full_exact_parity() -> None:
         return
     # Verify exact parity against stored 0.76828 Private LB reference on multiple users
     for uid, idx in [("test_1", 0), ("test_2", 3), ("test_3", 10), ("test_5", 5)]:
-        r = client.post("/api/predict", json={"user_id": uid, "action_index": idx, "mode": "champion_full"})
+        r = client.post(
+            "/api/predict", json={"user_id": uid, "action_index": idx, "mode": "champion_full"}
+        )
         assert r.status_code == 200
         b = r.json()
-        assert b["matches_champion_ref"] is True, f"Mismatch on {uid}[{idx}]: got {b['predicted_gesture']} vs {b['champion_ref_gesture']}"
+        assert b["matches_champion_ref"] is True, (
+            f"Mismatch on {uid}[{idx}]: got {b['predicted_gesture']} vs {b['champion_ref_gesture']}"
+        )
 
 
 def test_websocket_multi_user_stream() -> None:

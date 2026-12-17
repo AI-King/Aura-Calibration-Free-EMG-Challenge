@@ -5,6 +5,7 @@ and Exp 8b (CAR), plus an interactive stress-test perturbation injector
 (uniform impedance gain scaling + dry-electrode impulse pop injection)
 for real-time visual demonstration of CAR vs CMR+MAD physics.
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -80,7 +81,9 @@ def clean_window_dual(
 ) -> dict[str, np.ndarray]:
     """Run strictly single-window DSP returning both CAR (Exp 8b) and CMR+100Hz (Exp 7) views."""
     t_c = t_arr.astype(np.float64) - float(t_arr[0])
-    emg_det = signal.detrend(np.nan_to_num(emg_arr.astype(np.float64), nan=0.0), axis=0, type="linear")
+    emg_det = signal.detrend(
+        np.nan_to_num(emg_arr.astype(np.float64), nan=0.0), axis=0, type="linear"
+    )
     if len(emg_det) > 40:
         emg_hp50 = signal.sosfiltfilt(SOS_HP, emg_det, axis=0)
         emg_hp50 = signal.sosfiltfilt(SOS_NOTCH50, emg_hp50, axis=0)

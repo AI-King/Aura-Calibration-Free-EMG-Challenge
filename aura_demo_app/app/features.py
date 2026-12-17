@@ -1,12 +1,13 @@
 """Bit-exact feature extraction for Exp 7 (CMR+MAD 4-Band FB-Riem + 199 Core + 1D Seq)
 and Exp 8b (16ch Log-STFT + PCEN + 6ch IMU + 4-Band SPD(8) + 55-d Static).
 """
+
 from __future__ import annotations
 
 import numpy as np
-from scipy import signal
 import torch
 import torch.nn.functional as F
+from scipy import signal
 
 from .dsp import (
     FS_EMG,
@@ -43,7 +44,9 @@ def _uniform_imu_all_np(win: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndar
     imu_fixed = np.column_stack([np.interp(t_grid_fixed, t_u, vals_u[:, c]) for c in range(6)])
     acc_s = max(np.sqrt(np.mean(imu_fixed[:, :3] ** 2)), 0.05)
     gyro_s = max(np.sqrt(np.mean(imu_fixed[:, 3:6] ** 2)), 0.10)
-    imu_seq = np.concatenate([imu_fixed[:, :3] / acc_s, imu_fixed[:, 3:6] / gyro_s], axis=1).T.astype(np.float32)
+    imu_seq = np.concatenate(
+        [imu_fixed[:, :3] / acc_s, imu_fixed[:, 3:6] / gyro_s], axis=1
+    ).T.astype(np.float32)
 
     n_100 = max(int(round(t_end * 100.0)) + 1, 20)
     t_100 = np.linspace(0.0, t_end, n_100)
@@ -81,31 +84,35 @@ def extract_exp7_features(
 
     band_powers = np.zeros(3, dtype=np.float64)
     for i in range(8):
-        core[f"norm_ch{i+1}_rms_l1"] = float(norm_rms_l1[i])
-        core[f"norm_ch{i+1}_rms_l2"] = float(norm_rms_l2[i])
-        core[f"norm_ch{i+1}_mav_l1"] = float(norm_mav_l1[i])
-        core[f"ch{i+1}_wl_over_rms"] = float(emg_wl[i] / (emg_rms[i] + 1e-9))
-        core[f"ch{i+1}_form_factor"] = float(emg_rms[i] / (emg_mav[i] + 1e-9))
-        core[f"ch{i+1}_p2p_over_rms"] = float(emg_p2p[i] / (emg_rms[i] + 1e-9))
-        core[f"norm_ch{i+1}_p2p_l1"] = float(norm_p2p_l1[i])
+        core[f"norm_ch{i + 1}_rms_l1"] = float(norm_rms_l1[i])
+        core[f"norm_ch{i + 1}_rms_l2"] = float(norm_rms_l2[i])
+        core[f"norm_ch{i + 1}_mav_l1"] = float(norm_mav_l1[i])
+        core[f"ch{i + 1}_wl_over_rms"] = float(emg_wl[i] / (emg_rms[i] + 1e-9))
+        core[f"ch{i + 1}_form_factor"] = float(emg_rms[i] / (emg_mav[i] + 1e-9))
+        core[f"ch{i + 1}_p2p_over_rms"] = float(emg_p2p[i] / (emg_rms[i] + 1e-9))
+        core[f"norm_ch{i + 1}_p2p_l1"] = float(norm_p2p_l1[i])
 
         x = emg[:, i]
         thr = 0.15 * emg_rms[i]
         dx = np.diff(x) if len(x) > 1 else np.zeros(1)
         ddx = np.diff(dx) if len(dx) > 1 else np.zeros(1)
-        core[f"ch{i+1}_zcr"] = (
-            float(np.mean(((x[:-1] * x[1:]) < 0) & (np.abs(x[:-1] - x[1:]) >= thr))) if len(x) > 1 else 0.0
+        core[f"ch{i + 1}_zcr"] = (
+            float(np.mean(((x[:-1] * x[1:]) < 0) & (np.abs(x[:-1] - x[1:]) >= thr)))
+            if len(x) > 1
+            else 0.0
         )
-        core[f"ch{i+1}_ssc"] = (
-            float(np.mean(((dx[:-1] * dx[1:]) < 0) & (np.abs(dx[:-1]) >= thr))) if len(dx) > 1 else 0.0
+        core[f"ch{i + 1}_ssc"] = (
+            float(np.mean(((dx[:-1] * dx[1:]) < 0) & (np.abs(dx[:-1]) >= thr)))
+            if len(dx) > 1
+            else 0.0
         )
 
         var_x = np.var(x) + 1e-12
         var_dx = np.var(dx) + 1e-12
         var_ddx = np.var(ddx) + 1e-12
         mob = np.sqrt(var_dx / var_x)
-        core[f"ch{i+1}_hjorth_mob"] = float(mob)
-        core[f"ch{i+1}_hjorth_comp"] = float(np.sqrt(var_ddx / var_dx) / (mob + 1e-9))
+        core[f"ch{i + 1}_hjorth_mob"] = float(mob)
+        core[f"ch{i + 1}_hjorth_comp"] = float(np.sqrt(var_ddx / var_dx) / (mob + 1e-9))
 
         if len(x) >= 32:
             freqs = np.fft.rfftfreq(len(x), d=1.0 / FS_EMG)
@@ -114,20 +121,22 @@ def extract_exp7_features(
             p_mid = float(np.sum(psd[(freqs >= 57) & (freqs < 90)]))
             p_high = float(np.sum(psd[(freqs >= 90) & (freqs <= 114)]))
             p_tot = p_low + p_mid + p_high + 1e-12
-            core[f"ch{i+1}_band_low"] = float(p_low / p_tot)
-            core[f"ch{i+1}_band_mid"] = float(p_mid / p_tot)
-            core[f"ch{i+1}_band_high"] = float(p_high / p_tot)
+            core[f"ch{i + 1}_band_low"] = float(p_low / p_tot)
+            core[f"ch{i + 1}_band_mid"] = float(p_mid / p_tot)
+            core[f"ch{i + 1}_band_high"] = float(p_high / p_tot)
             band_powers += np.array([p_low / p_tot, p_mid / p_tot, p_high / p_tot]) / 8.0
             p_sub = psd[freqs >= 20] + 1e-12
             p_sub = p_sub / np.sum(p_sub)
-            core[f"ch{i+1}_spec_ent"] = float(-np.sum(p_sub * np.log(p_sub)))
+            core[f"ch{i + 1}_spec_ent"] = float(-np.sum(p_sub * np.log(p_sub)))
         else:
             for nm in ("band_low", "band_mid", "band_high", "spec_ent"):
-                core[f"ch{i+1}_{nm}"] = 0.0
+                core[f"ch{i + 1}_{nm}"] = 0.0
 
     for i in range(8):
         for j in range(i + 1, 8):
-            core[f"ratio_ch{i+1}_ch{j+1}"] = float(np.log((emg_rms[i] + 1e-6) / (emg_rms[j] + 1e-6)))
+            core[f"ratio_ch{i + 1}_ch{j + 1}"] = float(
+                np.log((emg_rms[i] + 1e-6) / (emg_rms[j] + 1e-6))
+            )
 
     emg_u = emg / (emg_rms[None, :] + 1e-9)
     corr_emg = (emg_u.T @ emg_u) / max(len(emg_u), 1)
@@ -145,18 +154,25 @@ def extract_exp7_features(
         emg_low = emg_mid = emg_high = emg_raw
 
     C_fb = np.stack(
-        [trace_norm_spd(winsorize_mad_np(b, k=mad_k_cov)) for b in (emg_raw, emg_low, emg_mid, emg_high)],
+        [
+            trace_norm_spd(winsorize_mad_np(b, k=mad_k_cov))
+            for b in (emg_raw, emg_low, emg_mid, emg_high)
+        ],
         axis=0,
     )
 
     sub_chunks = np.array_split(emg, 4, axis=0)
-    sub_rms = np.array([np.mean(np.sqrt(np.mean(c**2, axis=0) + 1e-12)) for c in sub_chunks if len(c) > 0])
+    sub_rms = np.array(
+        [np.mean(np.sqrt(np.mean(c**2, axis=0) + 1e-12)) for c in sub_chunks if len(c) > 0]
+    )
     if len(sub_rms) == 4:
         m_sub = np.mean(sub_rms) + 1e-9
         core["sub_peak_to_mean_ratio"] = float(np.max(sub_rms) / m_sub)
         core["sub_min_to_mean_ratio"] = float(np.min(sub_rms) / m_sub)
         core["sub_onset_ratio"] = float(sub_rms[0] / (sub_rms[-1] + 1e-9))
-        core["sub_mid_to_ends_ratio"] = float((sub_rms[1] + sub_rms[2]) / (sub_rms[0] + sub_rms[3] + 1e-9))
+        core["sub_mid_to_ends_ratio"] = float(
+            (sub_rms[1] + sub_rms[2]) / (sub_rms[0] + sub_rms[3] + 1e-9)
+        )
         core["sub_active_duty"] = float(np.mean(sub_rms > 0.9 * m_sub))
 
     imu_raw, imu_100, _ = _uniform_imu_all_np(win)
@@ -220,7 +236,14 @@ def extract_exp7_features(
     return x_core, C_fb[None, :, :, :], x_seq22, ui_telemetry
 
 
-def _pcen_stft(mag: np.ndarray, s: float = 0.18, alpha: float = 0.80, delta: float = 2.0, r: float = 0.50, eps: float = 1e-6) -> np.ndarray:
+def _pcen_stft(
+    mag: np.ndarray,
+    s: float = 0.18,
+    alpha: float = 0.80,
+    delta: float = 2.0,
+    r: float = 0.50,
+    eps: float = 1e-6,
+) -> np.ndarray:
     E = mag.astype(np.float64)
     M = np.empty_like(E)
     M[:, :, 0] = np.mean(E, axis=2)
@@ -230,7 +253,9 @@ def _pcen_stft(mag: np.ndarray, s: float = 0.18, alpha: float = 0.80, delta: flo
     return (pcen - float(np.mean(pcen))) / (float(np.std(pcen)) + 1e-6)
 
 
-def extract_exp8b_features(win: dict[str, np.ndarray]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+def extract_exp8b_features(
+    win: dict[str, np.ndarray],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Extract Exp 8b Tri-Modal inputs: spec16 [1,16,32,48], imu [1,6,140], C_fb [1,4,8,8], static [1,55]."""
     t_raw = win["t"]
     emg = win["emg_car"].astype(np.float64)
@@ -242,7 +267,9 @@ def extract_exp8b_features(win: dict[str, np.ndarray]) -> tuple[np.ndarray, np.n
     emg_scale = np.sqrt(np.mean(emg_uni**2)) + 1e-9
     emg_norm = np.clip(emg_uni / emg_scale, -8.0, 8.0)
 
-    freqs, _, Zxx = signal.stft(emg_norm.T, fs=FS_EMG, window="hann", nperseg=64, noverlap=56, boundary="zeros")
+    freqs, _, Zxx = signal.stft(
+        emg_norm.T, fs=FS_EMG, window="hann", nperseg=64, noverlap=56, boundary="zeros"
+    )
     f_mask = (freqs >= 20.0) & (freqs <= 114.0)
     mag = np.abs(Zxx[:, f_mask, :])
     log_mag = np.log1p(mag)
@@ -267,7 +294,12 @@ def extract_exp8b_features(win: dict[str, np.ndarray]) -> tuple[np.ndarray, np.n
     else:
         emg_low = emg_mid = emg_high = emg
     C_fb = np.stack(
-        [trace_norm_spd(emg), trace_norm_spd(emg_low), trace_norm_spd(emg_mid), trace_norm_spd(emg_high)],
+        [
+            trace_norm_spd(emg),
+            trace_norm_spd(emg_low),
+            trace_norm_spd(emg_mid),
+            trace_norm_spd(emg_high),
+        ],
         axis=0,
     )[None, :, :, :]
 
@@ -301,7 +333,9 @@ def extract_exp8b_features(win: dict[str, np.ndarray]) -> tuple[np.ndarray, np.n
         static_feats.append(float(np.max(np.abs(v)) / denom))
         c3 = np.array_split(v, 3)
         static_feats.append(
-            float((np.mean(c3[2]) - np.mean(c3[0])) / denom) if len(c3) == 3 and all(len(c) > 0 for c in c3) else 0.0
+            float((np.mean(c3[2]) - np.mean(c3[0])) / denom)
+            if len(c3) == 3 and all(len(c) > 0 for c in c3)
+            else 0.0
         )
     d_imu = np.diff(imu_100, axis=0) * 100.0
     d_acc_mag = np.sqrt(np.sum(d_imu[:, :3] ** 2, axis=1) + 1e-12)
@@ -309,5 +343,7 @@ def extract_exp8b_features(win: dict[str, np.ndarray]) -> tuple[np.ndarray, np.n
     static_feats.append(float(np.sqrt(np.mean(d_acc_mag**2)) / acc_rms_tot))
     static_feats.append(float(np.sqrt(np.mean(d_gyro_mag**2)) / gyro_rms_tot))
 
-    x_st = np.nan_to_num(np.array(static_feats, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)[None, :]
+    x_st = np.nan_to_num(np.array(static_feats, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)[
+        None, :
+    ]
     return spec16_r, imu_seq[None, :, :], C_fb, x_st

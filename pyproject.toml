@@ -1,0 +1,44 @@
+[project]
+name = "aura-calibration-free-emg"
+version = "1.0.0"
+description = "Calibration-free 8-channel forearm sEMG + 6-axis IMU gesture decoding (0.76828 Private LB) and production real-time web demo."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "mlruns",
+    "notebooks",
+    "*.ipynb",
+    "aura_demo_app/frontend/node_modules",
+    "aura_demo_app/static",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort import sorting
+    "B",    # flake8-bugbear
+    "UP",   # pyupgrade
+    "SIM",  # flake8-simplify
+]
+ignore = [
+    "E501",   # line length handled by ruff format
+    "B008",   # FastAPI Depends() in function defaults
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.pytest.ini_options]
+testpaths = ["aura_demo_app/tests"]
+addopts = "-v --tb=short"

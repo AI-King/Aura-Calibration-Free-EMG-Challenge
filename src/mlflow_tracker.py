@@ -4,16 +4,18 @@ Maintains:
   - Local SQLite MLflow DB: sqlite:///mlflow.db
   - Human-readable table:   experiments_log.csv
 """
+
 import json
 import os
 from datetime import datetime
 from pathlib import Path
-import pandas as pd
-import mlflow
 
-WORKSPACE = Path(__file__).resolve().parent
+import mlflow
+import pandas as pd
+
+WORKSPACE = Path(__file__).resolve().parent.parent
 DB_PATH = WORKSPACE / "mlflow.db"
-LOG_CSV = WORKSPACE / "experiments_log.csv"
+LOG_CSV = WORKSPACE / "experiments" / "experiments_log.csv"
 EXP_NAME = "aura_emg_challenge"
 
 
@@ -23,7 +25,9 @@ def _init_mlflow():
     mlflow.set_experiment(EXP_NAME)
 
 
-def log_experiment(exp_id, summary_json_path, model_dataset_ref, inference_kernel_slug, submission_csv_path=None):
+def log_experiment(
+    exp_id, summary_json_path, model_dataset_ref, inference_kernel_slug, submission_csv_path=None
+):
     """Log a completed Colab training run summary into local MLflow and experiments_log.csv."""
     _init_mlflow()
     summary = json.loads(Path(summary_json_path).read_text(encoding="utf-8"))
@@ -103,4 +107,6 @@ def update_lb_score(exp_id, lb_score, submission_ref=None, notes=""):
     if notes:
         df.loc[mask, "notes"] = notes
     df.to_csv(LOG_CSV, index=False)
-    print(f"Mapped {exp_id}: CV={cv_score:.4f} | Public LB={lb_val:.5f} | Gap={gap:+.4f} (MLflow run {local_run_id})")
+    print(
+        f"Mapped {exp_id}: CV={cv_score:.4f} | Public LB={lb_val:.5f} | Gap={gap:+.4f} (MLflow run {local_run_id})"
+    )

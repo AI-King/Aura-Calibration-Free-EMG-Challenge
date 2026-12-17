@@ -1,4 +1,5 @@
 """Download the compact production demo bundle from Kaggle into aura_demo_app/artifacts/."""
+
 from __future__ import annotations
 
 import os
